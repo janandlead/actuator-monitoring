@@ -1,0 +1,41 @@
+server:
+  address: 127.0.0.1
+  port: 8090
+
+spring:
+  application:
+    name: actuator-monitoring-basic-demo
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+management:
+  endpoints:
+    access:
+      max-permitted: read-only
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,demoDependency
+  info:
+    env:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+info:
+  app:
+    name: Actuator Monitoring Demo
+    version: 1.0.0
+    description: Simple Spring Boot monitoring example
+
+demo:
+  dependency:
+    available: ${DEMO_DEPENDENCY_AVAILABLE:true}
